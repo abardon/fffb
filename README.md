@@ -31,7 +31,7 @@ jupyter lab results.ipynb        # run all cells; figures are written to figures
 | `config.py` | Raw-data / results paths and the session list |
 | `run_*.py`, `run_*.sh` | The pipeline that makes `data/` from the raw data (SLURM array jobs) |
 
-## Pipeline 
+## Pipeline
 
 The UoI VAR fits also need PyUoI, installed into the environment with `bash install_pyuoi.sh`: the `uoi-var`
 branch of [PyUoI](https://github.com/BouchardLab/pyuoi) at a fixed commit plus the changes in `pyuoi.patch`
