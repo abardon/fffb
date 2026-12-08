@@ -1,0 +1,32 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+
+# local paths and job output
+config_local.py
+logs/*
+!logs/.gitkeep
+*.out
+
+# intermediate results and raw data (not part of the repo)
+*.pkl
+*.pickle
+*.mat
+*.npy
+*.npz
+
+# Claude Code / AI assistant files
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+
+# editors / OS
+.vscode/
+.idea/
+.cursor/
+.DS_Store
+*.swp
+.env

@@ -1,0 +1,29 @@
+# Environment for everything in this folder:
+#   utils.py, utils_data.py, utils_glmhmm.py     FFC/FBC (FCCA + PCA), data loading, GLM-HMM
+#   run_ffc_fbc.py, run_var_metrics.py, run_aq.py
+#   utils_uoi.py, run_var.py, run_uoi.py         UoI VAR fits (pyuoi, under MPI)
+#   plot_utils.py, results.ipynb                 figures
+# Create with:  conda env create -f environment.yml   then  conda activate fffb
+name: fffb
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - statsmodels          # session-clustered regression p (Figure 3)
+  - pytorch
+  - h5py                 # trialInfo from the v7.3 .mat files
+  - matplotlib
+  - pillow               # sets the PNG print size in plot_utils.save
+  - jupyterlab
+  - ipykernel
+  - mpi4py               # UoI VAR (run_uoi.py). On a cluster, use the cluster's MPI instead: replace openmpi
+  - openmpi              #   with  openmpi=*=external_*  and load the matching module (run_uoi.sh loads openmpi/5.0.8)
+  - cython               # needed to build pyuoi
+  - pip
+  - pip:
+    - git+https://github.com/BouchardLab/FCCA
+    - git+https://github.com/BouchardLab/pyuoi@uoi-var    # UoI VAR with ADMM over MPI (uoi-var branch)
