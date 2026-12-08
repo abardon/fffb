@@ -30,7 +30,7 @@ jupyter lab results.ipynb        # run all cells; figures are written to figures
 | `config.py` | Raw-data / results paths and the session list |
 | `run_*.py`, `run_*.sh` | The pipeline that makes `data/` from the raw data (SLURM array jobs) |
 
-## Pipeline (needs the raw data)
+## Pipeline
 
 Set the paths in `config.py`, or in a git-ignored `config_local.py` that redefines them. Then, from this folder:
 
