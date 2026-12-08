@@ -3,7 +3,7 @@
 #   run_ffc_fbc.py, run_var_metrics.py, run_aq.py
 #   utils_uoi.py, run_var.py, run_uoi.py         UoI VAR fits (pyuoi, under MPI)
 #   plot_utils.py, results.ipynb                 figures
-# Create with:  conda env create -f environment.yml   then  conda activate fffb
+# Create with:  conda env create -f environment.yml   then  conda activate fffb  and  bash install_pyuoi.sh
 name: fffb
 channels:
   - conda-forge
@@ -12,7 +12,7 @@ dependencies:
   - numpy
   - scipy
   - pandas
-  - scikit-learn
+  - scikit-learn=1.7      # pyuoi uses sklearn internals (_alpha_grid) that changed in 1.8
   - statsmodels          # session-clustered regression p (Figure 3)
   - pytorch
   - h5py                 # trialInfo from the v7.3 .mat files
@@ -26,4 +26,5 @@ dependencies:
   - pip
   - pip:
     - git+https://github.com/BouchardLab/FCCA
-    - git+https://github.com/BouchardLab/pyuoi@uoi-var    # UoI VAR with ADMM over MPI (uoi-var branch)
+# then, for the UoI VAR fits (run_var.py, run_uoi.py):  bash install_pyuoi.sh
+#   (PyUoI's uoi-var branch at a fixed commit + pyuoi.patch; not installable from pip as is)

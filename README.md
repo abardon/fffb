@@ -27,10 +27,15 @@ jupyter lab results.ipynb        # run all cells; figures are written to figures
 | `utils_uoi.py` | UoI VAR fitting (pyuoi, ADMM over MPI), MASE / R², residuals |
 | `utils_glmhmm.py` | Poisson GLM-HMM model code (used by the `glmhmm_*` functions in `utils.py`) |
 | `plot_utils.py` | Shared figure style and plot helpers |
+| `pyuoi.patch`, `install_pyuoi.sh` | The PyUoI version used for the VAR fits (see Pipeline) |
 | `config.py` | Raw-data / results paths and the session list |
 | `run_*.py`, `run_*.sh` | The pipeline that makes `data/` from the raw data (SLURM array jobs) |
 
-## Pipeline (needs the raw data)
+## Pipeline 
+
+The UoI VAR fits also need PyUoI, installed into the environment with `bash install_pyuoi.sh`: the `uoi-var`
+branch of [PyUoI](https://github.com/BouchardLab/pyuoi) at a fixed commit plus the changes in `pyuoi.patch`
+(bootstrap samples restricted to windows inside one trial, a cap on the ADMM dual variable, FDR for lag > 1).
 
 Set the paths in `config.py`, or in a git-ignored `config_local.py` that redefines them. Then, from this folder:
 
@@ -47,5 +52,5 @@ settings for our cluster; adapt them to yours. Set `CONDA_ENV` to use an environ
 ## Dependencies
 
 See `environment.yml`: numpy, scipy, pandas, scikit-learn, statsmodels, PyTorch, h5py, matplotlib, plus
-[FCCA](https://github.com/BouchardLab/FCCA) and the `uoi-var` branch of
-[PyUoI](https://github.com/BouchardLab/pyuoi) (installed by pip from GitHub). PyUoI's VAR needs MPI (mpi4py).
+[FCCA](https://github.com/BouchardLab/FCCA) (installed by pip from GitHub), and for the VAR fits only, the patched
+PyUoI from `install_pyuoi.sh` (needs MPI / mpi4py; scikit-learn is pinned to 1.7 for it).

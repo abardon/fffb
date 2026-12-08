@@ -18,6 +18,9 @@ module load openmpi/5.0.8
 export OMPI_MCA_psec=^munge
 export OMPI_MCA_rmaps_base_mapping_policy=slot
 export OMPI_MCA_hwloc_base_binding_policy=core
+export OMPI_MCA_coll=^han,sm,adapt                # identical allreduce on every rank (see run_var.sh)
+export OMPI_MCA_coll_tuned_use_dynamic_rules=1
+export OMPI_MCA_coll_tuned_allreduce_algorithm=1
 
 cd "$SLURM_SUBMIT_DIR"                         # submit from this folder
 mpirun -n $SLURM_NTASKS python run_uoi.py
